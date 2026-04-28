@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freshlit Milk | Farm-Direct Daily Delivery in Hanamkonda</title>
+  <meta name="description" content="Freshlit Milk delivers farm-direct, pure milk in reusable glass bottles across Hanamkonda, Kazipet, and Warangal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #ffffff;
+      --green: #4CAF50;
+      --light-blue: #E3F2FD;
+      --text-dark: #1d2b1f;
+      --text-soft: #4a5a4c;
+      --card-shadow: 0 10px 25px rgba(76, 175, 80, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: all 0.3s ease;
+      --container: min(1120px, 92vw);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fdff 50%, #ffffff 100%);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: var(--container);
+      margin-inline: auto;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3.8vw, 2.3rem);
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-soft);
+      max-width: 720px;
+      margin: 0 auto 2rem;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid #e9f6ea;
+    }
+
+    .nav-wrap {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 0.2px;
+    }
+
+    .logo span {
+      color: #2f70a7;
+    }
+
+    .menu-toggle {
+      border: none;
+      background: transparent;
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: inline-flex;
+      padding: 0.2rem;
+    }
+
+    .nav-links {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 72px;
+      background: var(--white);
+      border-bottom: 1px solid #e9f6ea;
+      display: grid;
+      gap: 0.2rem;
+      padding: 1rem 4vw 1.2rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: var(--transition);
+    }
+
+    .nav-links.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: var(--text-soft);
+      padding: 0.6rem;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--green);
+      background: #f3fbf4;
+    }
+
+    /* HERO */
+    .hero {
+      padding-top: 5rem;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(227, 242, 253, 0.9), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(76, 175, 80, 0.12), transparent 48%);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2rem, 7vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+      color: var(--text-soft);
+      margin-bottom: 1.7rem;
+      max-width: 560px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--green);
+      color: var(--white);
+      padding: 0.88rem 1.45rem;
+      border-radius: 999px;
+      font-weight: 700;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 25px rgba(76, 175, 80, 0.24);
+      filter: brightness(1.02);
+    }
+
+    .hero-art {
+      background: linear-gradient(155deg, #ffffff 0%, #ebf8ff 60%, #ecfaee 100%);
+      border-radius: var(--radius-lg);
+      border: 1px solid #e5f5e6;
+      padding: 1.3rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .illustration {
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      background: #ffffff;
+      display: grid;
+      gap: 1rem;
+      border: 1px solid #edf7ed;
+    }
+
+    .milk-bottle-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .bottle {
+      flex: 1;
+      min-height: 130px;
+      border-radius: 20px 20px 12px 12px;
+      background: linear-gradient(to top, #f0fff0 0%, #f8fdff 100%);
+      border: 2px solid #d8f0da;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bottle::before {
+      content: "";
+      position: absolute;
+      inset: 15% 18% 18%;
+      border-radius: 14px;
+      background: linear-gradient(to top, #ffffff 0%, #eef8ff 100%);
+      border: 1px solid #e7eff5;
+    }
+
+    .bottle::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 30%;
+      width: 40%;
+      height: 10px;
+      border-radius: 8px;
+      background: #c8e6c9;
+    }
+
+    .hero-badges {
+      display: grid;
+      gap: 0.8rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .badge {
+      background: var(--light-blue);
+      border: 1px solid #d5eaf8;
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.8rem;
+      text-align: center;
+      font-weight: 600;
+      color: #2f4b63;
+      font-size: 0.9rem;
+    }
+
+    /* FEATURE/PRICING/PLANS */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      border: 1px solid #e8f4e9;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px rgba(76, 175, 80, 0.16);
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.08rem;
+    }
+
+    .card p,
+    .card li {
+      color: var(--text-soft);
+      font-size: 0.97rem;
+    }
+
+    .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #eff9f0;
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+      border: 1px solid #d9f0db;
+    }
+
+    .pricing-wrapper,
+    .plans-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .price-tag {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 0.4rem;
+    }
+
+    .small-muted {
+      color: #6a7a6c;
+      font-size: 0.9rem;
+    }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 0.48rem;
+      margin-top: 0.9rem;
+    }
+
+    .list li::before {
+      content: "✓";
+      color: var(--green);
+      margin-right: 0.5rem;
+      font-weight: 700;
+    }
+
+    .featured-plan {
+      border: 2px solid var(--green);
+      position: relative;
+    }
+
+    .featured-label {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    /* ORDER FORM */
+    .order-section {
+      background: linear-gradient(180deg, #f7fcf8 0%, #ffffff 100%);
+    }
+
+    .order-form {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      border: 1px solid #e7f3e8;
+      box-shadow: var(--card-shadow);
+      padding: 1.3rem;
+      max-width: 860px;
+      margin: 1rem auto 0;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #34523a;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.75rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid #cfe4d2;
+      background: #fff;
+      font: inherit;
+      color: inherit;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 4px rgba(76, 175, 80, 0.12);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      border: none;
+      cursor: pointer;
+      margin-top: 0.25rem;
+    }
+
+    /* ABOUT + CONTACT */
+    .about-contact-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      border-radius: var(--radius-md);
+      box-shadow: var(--card-shadow);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0f1e13;
+      color: #d8e7d9;
+      padding: 2.7rem 0 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 1.3rem;
+      grid-template-columns: 1fr;
+    }
+
+    .footer-title {
+      color: #fff;
+      margin-bottom: 0.6rem;
+      font-size: 1.06rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .footer-links a {
+      color: #d8e7d9;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: #92d695;
+    }
+
+    .copyright {
+      margin-top: 1.6rem;
+      border-top: 1px solid #1e3423;
+      padding-top: 1rem;
+      text-align: center;
+      color: #adc4af;
+      font-size: 0.92rem;
+    }
+
+    /* WHATSAPP FLOATING */
+    .whatsapp-float {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 999;
+      background: #25D366;
+      color: #ffffff;
+      padding: 0.72rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.89rem;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    /* ANIMATION */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-in.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 720px) {
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-links {
+        position: static;
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+        background: transparent;
+        border: none;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .pricing-wrapper,
+      .plans-wrapper {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .form-grid .full {
+        grid-column: 1 / -1;
+      }
+
+      .about-contact-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1.2fr 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="#home" class="logo">Freshlit <span>milk</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#plans">Plans</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content fade-in">
+          <h1>Fresh Milk Delivered Daily in Glass Bottles</h1>
+          <p>
+            Pure, farm-direct milk from trusted local dairies—packed in eco-friendly reusable glass bottles and delivered every morning across Hanamkonda, Kazipet, and Warangal.
+          </p>
+          <a class="cta-btn" href="#order">Order Now</a>
+        </div>
+
+        <div class="hero-art fade-in">
+          <div class="illustration">
+            <div class="milk-bottle-row">
+              <div class="bottle"></div>
+              <div class="bottle"></div>
+              <div class="bottle"></div>
+            </div>
+            <div class="hero-badges">
+              <div class="badge">100% Farm Fresh</div>
+              <div class="badge">Glass Bottle Return</div>
+              <div class="badge">Daily Morning Delivery</div>
+              <div class="badge">HNK • Kazipet • Warangal</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title fade-in">Why Choose Freshlit Milk?</h2>
+        <p class="section-subtitle fade-in">We blend purity, sustainability, and dependable doorstep delivery to give your family a better daily milk experience.</p>
+
+        <div class="cards-grid">
+          <article class="card fade-in">
+            <div class="icon">🥛</div>
+            <h3>Farm Fresh Milk</h3>
+            <p>Collected directly from quality farms and delivered with minimal processing to preserve natural taste and nutrition.</p>
+          </article>
+
+          <article class="card fade-in">
+            <div class="icon">♻️</div>
+            <h3>Eco-Friendly Glass Bottles</h3>
+            <p>Reusable glass packaging reduces plastic waste and keeps milk fresher, cleaner, and safer for your home.</p>
+          </article>
+
+          <article class="card fade-in">
+            <div class="icon">🚚</div>
+            <h3>Daily Home Delivery</h3>
+            <p>Reliable doorstep supply every day in Hanamkonda, Kazipet, and Warangal so your kitchen is never out of milk.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <h2 class="section-title fade-in">Products & Pricing</h2>
+        <p class="section-subtitle fade-in">Transparent pricing for buffalo milk with flexible daily and monthly options.</p>
+
+        <div class="pricing-wrapper">
+          <article class="card fade-in">
+            <h3>Buffalo Milk — Daily</h3>
+            <p class="price-tag">₹100 <span class="small-muted">/ 1 liter</span></p>
+            <p class="price-tag">₹50 <span class="small-muted">/ 1/2 liter</span></p>
+            <ul class="list">
+              <li>Freshly sourced each day</li>
+              <li>Ideal for flexible daily needs</li>
+              <li>Eco glass bottle delivery</li>
+            </ul>
+          </article>
+
+          <article class="card fade-in">
+            <h3>Buffalo Milk — Monthly</h3>
+            <p class="price-tag">₹2999 <span class="small-muted">/ month (1 liter/day)</span></p>
+            <p class="price-tag">₹1499 <span class="small-muted">/ month (1/2 liter/day)</span></p>
+            <ul class="list">
+              <li>Best value subscription</li>
+              <li>Consistent daily delivery</li>
+              <li>Priority customer support</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="container">
+        <h2 class="section-title fade-in">Subscription Plans</h2>
+        <p class="section-subtitle fade-in">Choose a plan that fits your household routine and save more every month.</p>
+
+        <div class="plans-wrapper">
+          <article class="card fade-in">
+            <h3>Daily Plan</h3>
+            <p class="price-tag">Pay Per Day</p>
+            <p class="small-muted">Great for trial users or changing quantity needs.</p>
+            <ul class="list">
+              <li>1 liter: ₹100/day</li>
+              <li>1/2 liter: ₹50/day</li>
+              <li>Pause/resume convenience</li>
+            </ul>
+          </article>
+
+          <article class="card featured-plan fade-in">
+            <span class="featured-label">Most Popular</span>
+            <h3>Monthly Plan</h3>
+            <p class="price-tag">Discounted Monthly</p>
+            <p class="small-muted">Perfect for families seeking better value and consistency.</p>
+            <ul class="list">
+              <li>1 liter/day: ₹2999/month</li>
+              <li>1/2 liter/day: ₹1499/month</li>
+              <li>Priority daily route delivery</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="order-section" id="order">
+      <div class="container">
+        <h2 class="section-title fade-in">Place Your Order</h2>
+        <p class="section-subtitle fade-in">Fill in your details and our team will contact you shortly to confirm delivery.</p>
+
+        <form class="order-form fade-in">
+          <div class="form-grid">
+            <div>
+              <label for="name">Name *</label>
+              <input id="name" type="text" name="name" required placeholder="Enter your full name" />
+            </div>
+            <div>
+              <label for="phone">Phone Number *</label>
+              <input id="phone" type="tel" name="phone" required placeholder="Enter your phone number" />
+            </div>
+            <div class="full">
+              <label for="address">Address *</label>
+              <textarea id="address" name="address" required placeholder="House No, Street, Area"></textarea>
+            </div>
+            <div>
+              <label for="milkType">Milk Type *</label>
+              <select id="milkType" name="milkType" required>
+                <option value="" selected disabled>Select milk type</option>
+                <option>Buffalo Milk</option>
+              </select>
+            </div>
+            <div>
+              <label for="quantity">Quantity *</label>
+              <select id="quantity" name="quantity" required>
+                <option value="" selected disabled>Select quantity</option>
+                <option>1 Liter</option>
+                <option>1/2 Liter</option>
+              </select>
+            </div>
+            <div class="full">
+              <button type="submit" class="cta-btn submit-btn">Submit Order Request</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-contact-grid">
+        <article class="card fade-in">
+          <h2 class="section-title" style="text-align:left; margin-bottom:0.8rem;">About Freshlit Milk</h2>
+          <p>
+            Freshlit Milk started with one mission: bring truly pure milk back to local homes while caring for the planet. We work with nearby farms, maintain strict freshness standards, and deliver in reusable glass bottles to reduce plastic waste.
+          </p>
+          <p style="margin-top:0.8rem;">
+            From Hanamkonda to Kazipet and Warangal, our goal is simple—healthy families, honest quality, and sustainable habits every single day.
+          </p>
+        </article>
+
+        <article class="card fade-in" id="contact">
+          <h2 class="section-title" style="text-align:left; margin-bottom:0.8rem;">Contact Us</h2>
+          <p><strong>Phone:</strong> <a href="tel:+916304207479" style="color:var(--green); font-weight:600;">6304207479</a></p>
+          <p><strong>Location:</strong> Hanamkonda, Telangana</p>
+          <p style="margin-bottom:0.9rem;"><strong>Service Areas:</strong> Hanamkonda, Kazipet, Warangal</p>
+          <iframe
+            class="map-frame"
+            title="Hanamkonda Location Map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Hanamkonda%2C%20Telangana&output=embed">
+          </iframe>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Freshlit milk</h3>
+          <p>Farm-direct milk in reusable glass bottles, delivered fresh to your doorstep every day.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#plans">Plans</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Social</h3>
+          <ul class="footer-links">
+            <li><a href="#" aria-label="Instagram placeholder">Instagram</a></li>
+            <li><a href="#" aria-label="Facebook placeholder">Facebook</a></li>
+            <li><a href="#" aria-label="YouTube placeholder">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="copyright">© <span id="year"></span> Freshlit milk. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/916304207479" target="_blank" rel="noopener noreferrer" aria-label="Order on WhatsApp">
+    💬 Order on WhatsApp
+  </a>
+
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('active'));
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const revealElements = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    revealElements.forEach(el => observer.observe(el));
+
+    document.querySelector('.order-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('Thank you! Your order request has been received. We will contact you shortly.');
+      this.reset();
+    });
+  </script>
+</body>
+</html>
